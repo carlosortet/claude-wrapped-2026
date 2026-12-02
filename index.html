@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude Wrapped 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 9:16 story stage centred on a dark ground; each card is a flat two-tone colour field
+   with giant numbers, CSS bar charts and geometric shapes. Single committed look (no theme switch). */
+:root{
+  --ground:#141210; --ground-ink:#f3efe9;
+  --tomate:#ff4f2b; --tomate-2:#c2300f;
+  --lima:#c8f53b; --lima-2:#86c400;
+  --cobalto:#2448f5; --cobalto-2:#0f27a8;
+  --ambar:#ffb21e; --ambar-2:#f07d00;
+  --rosa:#ff8ec4; --rosa-2:#e24f97;
+  --marino:#0d1b45; --marino-2:#23408f;
+  --menta:#43d9a0; --menta-2:#12a673;
+  --violeta:#7c4dff; --violeta-2:#5126d6;
+  --turquesa:#12c6d1; --turquesa-2:#0a8d96;
+  --bosque:#0f3d2e; --bosque-2:#1d5c45;
+  --lavanda:#c7b8ff; --lavanda-2:#9c86ff;
+  --burdeos:#7a1032; --burdeos-2:#a31a48;
+  --cielo:#5ab8ff; --cielo-2:#2a8de0;
+  --fucsia:#ff3d7f; --fucsia-2:#cf175a;
+  --display:"Bricolage Grotesque", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --mono:"DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{
+  background:var(--ground); color:var(--ground-ink);
+  font-family:var(--display);
+  display:flex; align-items:center; justify-content:center;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:12px;
+  box-sizing:border-box; overflow:hidden;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+*,*::before,*::after{box-sizing:border-box}
+
+.stage{
+  position:relative;
+  height:min(calc(100dvh - 24px), calc((100vw - 32px) * 16 / 9), 920px);
+  aspect-ratio:9/16; max-width:100%;
+  border-radius:clamp(10px, 2.4vh, 22px); overflow:hidden;
+  container-type:size;
+  touch-action:manipulation;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7);
+}
+
+/* top chrome */
+.chrome{position:absolute; inset:0 0 auto; z-index:20; padding:3.2cqw 3.6cqw 0; pointer-events:none}
+.bars{display:flex; gap:1cqw}
+.bar{flex:1; height:max(3px,.75cqw); border-radius:9px; background:rgba(255,255,255,.32); overflow:hidden}
+.bar i{display:block; height:100%; width:100%; background:#fff; transform-origin:left; transform:scaleX(0)}
+.meta{display:flex; justify-content:space-between; align-items:center; margin-top:2.6cqw; font-family:var(--mono); font-size:max(10px,2.9cqw); letter-spacing:.08em; text-transform:uppercase}
+.meta .count{opacity:.85}
+.pause{
+  pointer-events:auto; display:inline-flex; align-items:center; justify-content:center; gap:1.4cqw;
+  font:500 max(10px,2.9cqw)/1 var(--mono); letter-spacing:.08em; text-transform:uppercase;
+  color:inherit; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.35);
+  border-radius:99px; padding:1.6cqw 3cqw; cursor:pointer;
+}
+.pause:focus-visible,.replay:focus-visible{outline:3px solid #fff; outline-offset:2px}
+.pause svg{width:2.6cqw; height:2.6cqw; min-width:9px; min-height:9px}
+.chrome.dark-ui{color:#111}
+.chrome.dark-ui .bar{background:rgba(0,0,0,.22)}
+.chrome.dark-ui .bar i{background:#111}
+.chrome.dark-ui .pause{background:rgba(255,255,255,.3); border-color:rgba(0,0,0,.3)}
+.chrome.light-ui{color:#fff}
+
+/* cards */
+.card{
+  position:absolute; inset:0; padding:21cqw 7cqw 8cqw;
+  display:flex; flex-direction:column; gap:3cqw;
+  background:var(--bg); color:var(--ink);
+  opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s linear .35s;
+  overflow:hidden;
+}
+.card.active{opacity:1; visibility:visible; transition:opacity .35s ease}
+.card > *{position:relative; z-index:2}
+.shape{position:absolute; z-index:1; background:var(--bg2); pointer-events:none}
+
+.eyebrow{font-family:var(--mono); font-size:3.3cqw; letter-spacing:.12em; text-transform:uppercase; font-weight:500}
+.h{font-weight:800; font-size:11.5cqw; line-height:.92; letter-spacing:-.035em; text-wrap:balance; font-variation-settings:"wdth" 82}
+.huge{font-weight:800; font-size:31cqw; line-height:.82; letter-spacing:-.06em; font-variant-numeric:tabular-nums; font-variation-settings:"wdth" 78}
+.big{font-weight:800; font-size:20cqw; line-height:.86; letter-spacing:-.05em; font-variant-numeric:tabular-nums; font-variation-settings:"wdth" 80}
+.unit{font-weight:700; font-size:7cqw; line-height:1; letter-spacing:-.02em}
+.p{font-size:5.2cqw; line-height:1.18; font-weight:500; text-wrap:pretty; max-width:30ch}
+.small{font-family:var(--mono); font-size:3.1cqw; line-height:1.35; opacity:.82}
+.spacer{flex:1}
+.n{font-variant-numeric:tabular-nums}
+
+/* horizontal bars */
+.hbars{display:flex; flex-direction:column; gap:2.4cqw}
+.hrow{display:grid; grid-template-columns:1fr auto; gap:.8cqw 3cqw; align-items:end}
+.hrow .lab{font-weight:700; font-size:4.6cqw; line-height:1.05; min-width:0}
+.hrow .val{font-family:var(--mono); font-size:3.8cqw; font-variant-numeric:tabular-nums}
+.hrow .track{grid-column:1 / -1; height:3.4cqw; border-radius:2cqw; background:var(--track)}
+.hrow .fill{height:100%; width:calc(var(--v) * 1%); border-radius:inherit; background:var(--ink); transform-origin:left; transform:scaleX(1)}
+.card.active .fill{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.hrow .rank{font-family:var(--mono); font-size:3.2cqw; opacity:.7; margin-right:1.6cqw}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* vertical bars */
+.vbars{display:flex; align-items:flex-end; gap:var(--gap,2cqw); height:var(--h,40cqw)}
+.vcol{flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:1.2cqw; height:100%; min-width:0}
+.vcol .col{width:100%; height:calc(var(--v) * 1%); background:var(--colc, var(--ink)); border-radius:1.4cqw 1.4cqw .4cqw .4cqw; transform-origin:bottom}
+.card.active .vcol .col{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.vcol .vl{font-family:var(--mono); font-size:3cqw; line-height:1}
+.vcol .vv{font-family:var(--mono); font-size:2.7cqw; line-height:1; font-variant-numeric:tabular-nums}
+.vcol.hi .col{background:var(--hi)}
+
+/* stat grid */
+.stats{display:grid; grid-template-columns:1fr 1fr; gap:4cqw 4cqw}
+.stat .v{font-weight:800; font-size:11cqw; line-height:.9; letter-spacing:-.04em; font-variant-numeric:tabular-nums; font-variation-settings:"wdth" 80}
+.stat .k{font-family:var(--mono); font-size:3.1cqw; line-height:1.25; margin-top:1.2cqw}
+
+.quote{font-weight:800; font-size:6.3cqw; line-height:1.02; letter-spacing:-.02em; text-transform:none}
+.quote-src{font-family:var(--mono); font-size:2.9cqw; margin-top:1cqw; opacity:.8}
+.quotes{display:flex; flex-direction:column; gap:4cqw}
+
+.traits{display:flex; flex-direction:column; gap:3.2cqw}
+.trait{display:grid; grid-template-columns:7.5cqw 1fr; gap:2.4cqw; align-items:start}
+.trait .ic{width:7.5cqw; height:7.5cqw; border-radius:50%; background:var(--ink); color:var(--bg); display:grid; place-items:center; font:500 3.4cqw/1 var(--mono)}
+.trait b{display:block; font-size:5.2cqw; line-height:1.02; font-weight:800; letter-spacing:-.02em}
+.trait span{display:block; font-family:var(--mono); font-size:3cqw; line-height:1.3; margin-top:.8cqw}
+
+/* mosaic */
+.mosaic{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:1fr; gap:1.8cqw; flex:1; min-height:0}
+.tile{border-radius:2.4cqw; padding:2.6cqw; display:flex; flex-direction:column; justify-content:space-between; background:var(--tb); color:var(--ti); min-width:0; overflow:hidden}
+.tile .tk{font-family:var(--mono); font-size:2.5cqw; letter-spacing:.06em; text-transform:uppercase; line-height:1.2}
+.tile .tv{font-weight:800; font-size:7.6cqw; line-height:.9; letter-spacing:-.04em; font-variation-settings:"wdth" 78; overflow-wrap:anywhere}
+.tile.w2{grid-column:span 2}
+.tile.h2{grid-row:span 2}
+.tile.h2 .tv{font-size:11cqw}
+.replay{
+  align-self:stretch; font:800 5.4cqw/1 var(--display); letter-spacing:-.01em;
+  background:var(--lima); color:#12210a; border:0; border-radius:99px; padding:4cqw; cursor:pointer;
+}
+.replay:hover{filter:brightness(1.05)}
+
+.hint{font-family:var(--mono); font-size:3cqw; letter-spacing:.06em; text-transform:uppercase; display:flex; justify-content:space-between; opacity:.85}
+
+@media (prefers-reduced-motion: reduce){
+  .card,.card.active{transition:none}
+  .card.active .fill,.card.active .vcol .col{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage" aria-roledescription="historias" aria-label="Claude Wrapped 2026">
+  <div class="chrome" id="chrome">
+    <div class="bars" id="bars"></div>
+    <div class="meta">
+      <span class="count" id="count">01 / 15</span>
+      <button class="pause" id="pause" type="button" aria-pressed="false">
+        <svg viewBox="0 0 10 10" aria-hidden="true" id="pauseIcon"><rect x="1.5" y="1" width="2.4" height="8" fill="currentColor"/><rect x="6.1" y="1" width="2.4" height="8" fill="currentColor"/></svg>
+        <span id="pauseLabel">Pausa</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1 · Intro -->
+  <section class="card" data-ui="dark" style="--bg:var(--tomate);--bg2:var(--tomate-2);--ink:#1a0904">
+    <div class="shape" style="width:120cqw;height:120cqw;border-radius:50%;right:-62cqw;bottom:-46cqw"></div>
+    <div class="shape" style="width:26cqw;height:26cqw;left:7cqw;bottom:30cqw;background:#ffb4a0;transform:rotate(12deg)"></div>
+    <div class="eyebrow">Claude Wrapped · 2026</div>
+    <div class="h" style="font-size:17cqw">Tu año, en mensajes.</div>
+    <p class="p">Del 5 de mayo al 2 de diciembre. Todo lo que me pediste en Claude Code, contado desde los registros.</p>
+    <div class="spacer"></div>
+    <div class="hint"><span>← Volver</span><span>Mantén para pausar</span><span>Avanzar →</span></div>
+  </section>
+
+  <!-- 2 · Totales -->
+  <section class="card" data-ui="dark" style="--bg:var(--lima);--bg2:var(--lima-2);--ink:#12210a;--track:rgba(18,33,10,.15)">
+    <div class="shape" style="width:70cqw;height:70cqw;right:-20cqw;top:44cqw;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+    <div class="eyebrow">Me escribiste</div>
+    <div><div class="huge" data-n="3696">3.696</div><div class="unit">mensajes</div></div>
+    <div class="spacer"></div>
+    <div class="stats">
+      <div class="stat"><div class="v" data-n="221">221</div><div class="k">sesiones</div></div>
+      <div class="stat"><div class="v" data-n="181">181</div><div class="k">días activos</div></div>
+      <div class="stat"><div class="v" data-n="20.4" data-dec="1">20,4</div><div class="k">mensajes por día activo</div></div>
+      <div class="stat"><div class="v" data-n="31">31</div><div class="k">días sin hablarme, de 212</div></div>
+    </div>
+    <p class="p" style="font-size:4.6cqw">Hubo pocos días libres de Claude. Muy pocos.</p>
+  </section>
+
+  <!-- 3 · Meses -->
+  <section class="card" data-ui="light" style="--bg:var(--cobalto);--bg2:var(--cobalto-2);--ink:#ffffff;--hi:var(--lima)">
+    <div class="shape" style="width:90cqw;height:45cqw;border-radius:45cqw 45cqw 0 0;left:-20cqw;top:52cqw"></div>
+    <div class="eyebrow">Mes a mes</div>
+    <div class="h">Julio fue tu mes.</div>
+    <div><span class="big" data-n="846">846</span> <span class="unit">mensajes</span></div>
+    <p class="p">5,6 veces más que en mayo, cuando empezamos.</p>
+    <div class="spacer"></div>
+    <div class="vbars" style="--h:46cqw;--gap:2.4cqw">
+      <div class="vcol"><span class="vv">151</span><div class="col" style="--v:17.8"></div><span class="vl">MAY</span></div>
+      <div class="vcol"><span class="vv">486</span><div class="col" style="--v:57.4"></div><span class="vl">JUN</span></div>
+      <div class="vcol hi"><span class="vv">846</span><div class="col" style="--v:100"></div><span class="vl">JUL</span></div>
+      <div class="vcol"><span class="vv">504</span><div class="col" style="--v:59.6"></div><span class="vl">AGO</span></div>
+      <div class="vcol"><span class="vv">536</span><div class="col" style="--v:63.4"></div><span class="vl">SEP</span></div>
+      <div class="vcol"><span class="vv">558</span><div class="col" style="--v:66"></div><span class="vl">OCT</span></div>
+      <div class="vcol"><span class="vv">590</span><div class="col" style="--v:69.7"></div><span class="vl">NOV</span></div>
+      <div class="vcol"><span class="vv">25</span><div class="col" style="--v:3"></div><span class="vl">DIC</span></div>
+    </div>
+    <div class="small">Mayo arranca el día 5 en los registros. Diciembre lleva dos días.</div>
+  </section>
+
+  <!-- 4 · Palabra del año -->
+  <section class="card" data-ui="dark" style="--bg:var(--ambar);--bg2:var(--ambar-2);--ink:#2a1500">
+    <div class="shape" style="width:64cqw;height:64cqw;border-radius:50%;right:-14cqw;top:18cqw"></div>
+    <div class="shape" style="width:40cqw;height:12cqw;left:-6cqw;bottom:46cqw;background:#2a1500;transform:rotate(-8deg)"></div>
+    <div class="eyebrow">Tu palabra del año</div>
+    <div class="huge" style="font-size:52cqw">Sí.</div>
+    <p class="p"><b class="n">294</b> mensajes empiezan así, con o sin tilde. Casi siempre era un sí de verdad.</p>
+    <div class="spacer"></div>
+    <div class="hbars" style="--track:rgba(42,21,0,.14)">
+      <div class="hrow"><span class="lab"><span class="rank">01</span>sí / si</span><span class="val">294</span><div class="track"><div class="fill" style="--v:100"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">02</span>quiero</span><span class="val">147</span><div class="track"><div class="fill" style="--v:50"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">03</span>dame</span><span class="val">143</span><div class="track"><div class="fill" style="--v:48.6"></div></div></div>
+    </div>
+    <div class="small">Decidir rápido también es una estrategia.</div>
+  </section>
+
+  <!-- 5 · Top proyectos -->
+  <section class="card" data-ui="dark" style="--bg:var(--rosa);--bg2:var(--rosa-2);--ink:#3a0420;--track:rgba(58,4,32,.14)">
+    <div class="shape" style="width:48cqw;height:48cqw;right:-12cqw;top:10cqw;transform:rotate(45deg)"></div>
+    <div class="eyebrow">Top 5 proyectos</div>
+    <div class="h">Aquí se te fue el año.</div>
+    <div class="spacer"></div>
+    <div class="hbars">
+      <div class="hrow"><span class="lab"><span class="rank">01</span>Content Factory</span><span class="val">790</span><div class="track"><div class="fill" style="--v:100"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">02</span>Machu Picchu</span><span class="val">561</span><div class="track"><div class="fill" style="--v:71"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">03</span>498 Advance (casa)</span><span class="val">362</span><div class="track"><div class="fill" style="--v:45.8"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">04</span>Banco Sabadell</span><span class="val">270</span><div class="track"><div class="fill" style="--v:34.2"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">05</span>Radisson</span><span class="val">202</span><div class="track"><div class="fill" style="--v:25.6"></div></div></div>
+    </div>
+    <div class="small">Mensajes por carpeta, juntando las del mismo cliente. Content Factory suma 12 carpetas; Machu Picchu, 3; Sabadell, 7.</div>
+  </section>
+
+  <!-- 6 · Día más intenso -->
+  <section class="card" data-ui="light" style="--bg:var(--marino);--bg2:var(--marino-2);--ink:#f5f7ff">
+    <div class="shape" style="width:100cqw;height:100cqw;border-radius:50%;left:-30cqw;bottom:-60cqw"></div>
+    <div class="shape" style="width:18cqw;height:18cqw;border-radius:50%;right:10cqw;top:30cqw;background:var(--rosa)"></div>
+    <div class="eyebrow">Tu día más intenso</div>
+    <div class="h">Jueves, 15 de octubre.</div>
+    <div class="spacer"></div>
+    <div><div class="huge" data-n="77">77</div><div class="unit">mensajes en un solo día</div></div>
+    <p class="p"><b>37</b> fueron para RENTA-PR. Otros <b>18</b>, para el curso de IA y GEO en 65 conceptos.</p>
+    <div class="small">El segundo puesto: 9 de noviembre, con 64.</div>
+  </section>
+
+  <!-- 7 · Horas -->
+  <section class="card" data-ui="dark" style="--bg:var(--menta);--bg2:var(--menta-2);--ink:#052b1e;--hi:#052b1e;--colc:rgba(5,43,30,.38)">
+    <div class="shape" style="width:56cqw;height:56cqw;border-radius:50%;right:-16cqw;top:14cqw;border:5cqw solid var(--bg2);background:transparent"></div>
+    <div class="eyebrow">Tu reloj</div>
+    <div><span class="huge" style="font-size:27cqw">08:00</span></div>
+    <p class="p">Tu hora punta: <b>305</b> mensajes entre las 8 y las 9.</p>
+    <div class="spacer"></div>
+    <div class="vbars" style="--h:34cqw;--gap:.8cqw" id="hours"></div>
+    <div class="small" style="display:flex;justify-content:space-between;opacity:1"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+    <div class="stats" style="gap:3cqw">
+      <div class="stat"><div class="v" style="font-size:8cqw">14:00</div><div class="k">hora de comer: bajas a 121</div></div>
+      <div class="stat"><div class="v" style="font-size:8cqw">01:00</div><div class="k">desconectas. De 1 a 6, solo 87 (2,4 %)</div></div>
+    </div>
+  </section>
+
+  <!-- 8 · Fin de semana -->
+  <section class="card" data-ui="light" style="--bg:var(--violeta);--bg2:var(--violeta-2);--ink:#ffffff;--hi:var(--lima);--colc:rgba(255,255,255,.55)">
+    <div class="shape" style="width:120cqw;height:30cqw;left:-10cqw;top:58cqw;transform:rotate(-14deg)"></div>
+    <div class="eyebrow">Fines de semana</div>
+    <div><span class="huge" data-n="27.4" data-dec="1" data-suf=" %">27,4 %</span></div>
+    <p class="p">de tus mensajes cayeron en sábado o domingo. <b>1.012</b> en total.</p>
+    <div class="spacer"></div>
+    <div class="vbars" style="--h:40cqw;--gap:2.6cqw">
+      <div class="vcol"><span class="vv">620</span><div class="col" style="--v:100"></div><span class="vl">L</span></div>
+      <div class="vcol"><span class="vv">591</span><div class="col" style="--v:95.3"></div><span class="vl">M</span></div>
+      <div class="vcol"><span class="vv">515</span><div class="col" style="--v:83.1"></div><span class="vl">X</span></div>
+      <div class="vcol"><span class="vv">612</span><div class="col" style="--v:98.7"></div><span class="vl">J</span></div>
+      <div class="vcol"><span class="vv">346</span><div class="col" style="--v:55.8"></div><span class="vl">V</span></div>
+      <div class="vcol hi"><span class="vv">472</span><div class="col" style="--v:76.1"></div><span class="vl">S</span></div>
+      <div class="vcol hi"><span class="vv">540</span><div class="col" style="--v:87.1"></div><span class="vl">D</span></div>
+    </div>
+    <p class="p" style="font-size:4.6cqw">Los domingos me escribes más que los viernes. Tú sabrás.</p>
+  </section>
+
+  <!-- 9 · Mayúsculas -->
+  <section class="card" data-ui="dark" style="--bg:var(--turquesa);--bg2:var(--turquesa-2);--ink:#032a2e">
+    <div class="shape" style="width:40cqw;height:40cqw;right:-8cqw;top:16cqw;clip-path:polygon(0 0,100% 0,100% 100%)"></div>
+    <div class="shape" style="width:30cqw;height:30cqw;left:-8cqw;bottom:-8cqw;border-radius:50%"></div>
+    <div class="eyebrow">Modo MAYÚSCULAS</div>
+    <div><span class="huge" data-n="6">6</span> <span class="unit">mensajes a gritos</span></div>
+    <p class="p" style="font-size:4.6cqw">Pocos. Pero se notaron.</p>
+    <div class="spacer"></div>
+    <div class="quotes">
+      <div><div class="quote">«PONME EL GUION EN FORMATO PDF»</div><div class="quote-src">1 OCT · PONENCIA UAB</div></div>
+      <div><div class="quote">«ME PUEDES FACILITAR EL TEXTO DE PLAUD»</div><div class="quote-src">15 OCT · DOCUMENTOS</div></div>
+      <div><div class="quote">«DIME QEU TIENES AHORA EN TU DIRECTORIO»</div><div class="quote-src">25 JUN · SITGES IA · ERRATA ORIGINAL</div></div>
+    </div>
+  </section>
+
+  <!-- 10 · Temas -->
+  <section class="card" data-ui="light" style="--bg:var(--bosque);--bg2:var(--bosque-2);--ink:#c8f53b;--track:rgba(200,245,59,.16)">
+    <div class="shape" style="width:80cqw;height:80cqw;border-radius:50%;right:-40cqw;top:-20cqw"></div>
+    <div class="eyebrow">De qué hablamos</div>
+    <div class="h">GEO gana por goleada.</div>
+    <div class="spacer"></div>
+    <div class="hbars" style="gap:1.8cqw">
+      <div class="hrow"><span class="lab">GEO / GEORadar</span><span class="val">326</span><div class="track"><div class="fill" style="--v:100"></div></div></div>
+      <div class="hrow"><span class="lab">Skills</span><span class="val">207</span><div class="track"><div class="fill" style="--v:63.5"></div></div></div>
+      <div class="hrow"><span class="lab">Vault / Obsidian</span><span class="val">163</span><div class="track"><div class="fill" style="--v:50"></div></div></div>
+      <div class="hrow"><span class="lab">Humanizar</span><span class="val">141</span><div class="track"><div class="fill" style="--v:43.3"></div></div></div>
+      <div class="hrow"><span class="lab">Artículos</span><span class="val">132</span><div class="track"><div class="fill" style="--v:40.5"></div></div></div>
+      <div class="hrow"><span class="lab">Informes</span><span class="val">93</span><div class="track"><div class="fill" style="--v:28.5"></div></div></div>
+      <div class="hrow"><span class="lab">Wikipedia / Wikidata</span><span class="val">42</span><div class="track"><div class="fill" style="--v:12.9"></div></div></div>
+      <div class="hrow"><span class="lab">YouTube</span><span class="val">36</span><div class="track"><div class="fill" style="--v:11"></div></div></div>
+    </div>
+    <div class="small">Mensajes que mencionan cada tema, sin contar rutas de archivo ni enlaces.</div>
+  </section>
+
+  <!-- 11 · Lo que hice yo -->
+  <section class="card" data-ui="dark" style="--bg:var(--lavanda);--bg2:var(--lavanda-2);--ink:#1e0f5c">
+    <div class="shape" style="width:36cqw;height:36cqw;right:6cqw;top:16cqw;transform:rotate(18deg)"></div>
+    <div class="eyebrow">Mientras tanto, yo…</div>
+    <div class="h">Tú hablabas. Yo picaba.</div>
+    <div class="spacer"></div>
+    <div class="stats">
+      <div class="stat"><div class="v" data-n="16874">16.874</div><div class="k">comandos de terminal</div></div>
+      <div class="stat"><div class="v" data-n="3962">3.962</div><div class="k">ediciones de archivos</div></div>
+      <div class="stat"><div class="v" data-n="1594">1.594</div><div class="k">archivos nuevos</div></div>
+      <div class="stat"><div class="v" data-n="904">904</div><div class="k">búsquedas web</div></div>
+      <div class="stat"><div class="v" data-n="688">688</div><div class="k">preguntas con botones</div></div>
+      <div class="stat"><div class="v" data-n="225">225</div><div class="k">subagentes lanzados</div></div>
+    </div>
+    <div class="small">Y 2.836 acciones en el navegador, por si te lo preguntabas.</div>
+  </section>
+
+  <!-- 12 · Skill favorita -->
+  <section class="card" data-ui="light" style="--bg:var(--burdeos);--bg2:var(--burdeos-2);--ink:#ffd3e2;--track:rgba(255,211,226,.16)">
+    <div class="shape" style="width:110cqw;height:55cqw;border-radius:0 0 55cqw 55cqw;left:-5cqw;top:-8cqw"></div>
+    <div class="eyebrow">Tu skill favorita</div>
+    <div class="h" style="font-size:14cqw">humanize&#8209;text</div>
+    <div><span class="big" data-n="66">66</span> <span class="unit">veces</span></div>
+    <p class="p">Para que nada suene a IA. Lo dice la IA.</p>
+    <div class="spacer"></div>
+    <div class="hbars">
+      <div class="hrow"><span class="lab">humanize-text</span><span class="val">66</span><div class="track"><div class="fill" style="--v:100"></div></div></div>
+      <div class="hrow"><span class="lab">mczoopa</span><span class="val">46</span><div class="track"><div class="fill" style="--v:69.7"></div></div></div>
+      <div class="hrow"><span class="lab">content-factory</span><span class="val">19</span><div class="track"><div class="fill" style="--v:28.8"></div></div></div>
+      <div class="hrow"><span class="lab">customer-docs</span><span class="val">18</span><div class="track"><div class="fill" style="--v:27.3"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 13 · Modelos -->
+  <section class="card" data-ui="dark" style="--bg:var(--cielo);--bg2:var(--cielo-2);--ink:#031b33;--track:rgba(3,27,51,.14)">
+    <div class="shape" style="width:60cqw;height:60cqw;left:-20cqw;top:30cqw;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></div>
+    <div class="eyebrow">Los cerebros del año</div>
+    <div class="h">Opus en cabeza.</div>
+    <div class="spacer"></div>
+    <div class="hbars">
+      <div class="hrow"><span class="lab"><span class="rank">01</span>Opus 5</span><span class="val">9.948</span><div class="track"><div class="fill" style="--v:100"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">02</span>Opus 4.8</span><span class="val">7.680</span><div class="track"><div class="fill" style="--v:77.2"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">03</span>Opus 5.5</span><span class="val">5.153</span><div class="track"><div class="fill" style="--v:51.8"></div></div></div>
+      <div class="hrow"><span class="lab"><span class="rank">04</span>Fable 5</span><span class="val">4.559</span><div class="track"><div class="fill" style="--v:45.8"></div></div></div>
+    </div>
+    <div class="small">Respuestas generadas por cada modelo.</div>
+    <div class="spacer"></div>
+    <div><span class="big" data-n="51.3" data-dec="1">51,3</span> <span class="unit">millones de tokens escritos</span></div>
+    <p class="p" style="font-size:4.6cqw">Unos 100 Quijotes. Y ni un solo molino.</p>
+  </section>
+
+  <!-- 14 · Tipo de usuario -->
+  <section class="card" data-ui="dark" style="--bg:var(--fucsia);--bg2:var(--fucsia-2);--ink:#2b0012">
+    <div class="shape" style="width:70cqw;height:70cqw;border-radius:50%;right:-30cqw;top:-12cqw"></div>
+    <div class="shape" style="width:22cqw;height:22cqw;left:-6cqw;top:62cqw;transform:rotate(30deg)"></div>
+    <div class="eyebrow">Tu tipo de usuario</div>
+    <div class="h" style="font-size:13cqw">El Director de Orquesta.</div>
+    <div class="spacer"></div>
+    <div class="traits">
+      <div class="trait"><div class="ic">01</div><div><b>Dice sí rápido</b><span>294 mensajes arrancan con «sí».</span></div></div>
+      <div class="trait"><div class="ic">02</div><div><b>Habla en imperativo</b><span>Quiero, dame, crea, haz. «Por favor» o «gracias» solo en 58 (1,6 %).</span></div></div>
+      <div class="trait"><div class="ic">03</div><div><b>Pregunta mucho</b><span>848 mensajes llevan interrogación (23 %).</span></div></div>
+      <div class="trait"><div class="ic">04</div><div><b>No tiene horario</b><span>27 % en fin de semana y 167 mensajes entre las 0 y las 6.</span></div></div>
+    </div>
+  </section>
+
+  <!-- 15 · Resumen -->
+  <section class="card" data-ui="light" data-last="1" style="--bg:var(--marino);--bg2:var(--marino-2);--ink:#f5f7ff">
+    <div class="eyebrow">Tu 2026 con Claude</div>
+    <div class="mosaic">
+      <div class="tile w2 h2" style="--tb:var(--tomate);--ti:#1a0904"><span class="tk">Mensajes</span><span class="tv">3.696</span></div>
+      <div class="tile w2" style="--tb:var(--ambar);--ti:#2a1500"><span class="tk">Palabra del año</span><span class="tv">Sí.</span></div>
+      <div class="tile" style="--tb:var(--cobalto);--ti:#fff"><span class="tk">Mes top</span><span class="tv">Jul</span></div>
+      <div class="tile" style="--tb:var(--menta);--ti:#052b1e"><span class="tk">Hora punta</span><span class="tv">8h</span></div>
+      <div class="tile w2" style="--tb:var(--rosa);--ti:#3a0420"><span class="tk">Proyecto nº 1</span><span class="tv" style="font-size:6.4cqw">Content Factory</span></div>
+      <div class="tile" style="--tb:var(--violeta);--ti:#fff"><span class="tk">Finde</span><span class="tv">27 %</span></div>
+      <div class="tile" style="--tb:var(--turquesa);--ti:#032a2e"><span class="tk">Gritos</span><span class="tv">6</span></div>
+      <div class="tile w2" style="--tb:var(--burdeos);--ti:#ffd3e2"><span class="tk">Skill favorita</span><span class="tv" style="font-size:5.6cqw">humanize-text</span></div>
+      <div class="tile w2" style="--tb:var(--cielo);--ti:#031b33"><span class="tk">Tokens escritos</span><span class="tv">51,3 M</span></div>
+      <div class="tile w2" style="--tb:var(--lavanda);--ti:#1e0f5c"><span class="tk">Comandos míos</span><span class="tv">16.874</span></div>
+      <div class="tile w2" style="--tb:var(--fucsia);--ti:#2b0012"><span class="tk">Tu tipo</span><span class="tv" style="font-size:5.4cqw">Director de Orquesta</span></div>
+    </div>
+    <button class="replay" id="replay" type="button">Volver a verlo</button>
+  </section>
+</div>
+
+<script>
+(function(){
+  const DUR = 7000;
+  const stage = document.getElementById('stage');
+  const cards = Array.from(stage.querySelectorAll('.card'));
+  const barsBox = document.getElementById('bars');
+  const chrome = document.getElementById('chrome');
+  const countEl = document.getElementById('count');
+  const pauseBtn = document.getElementById('pause');
+  const pauseLabel = document.getElementById('pauseLabel');
+  const pauseIcon = document.getElementById('pauseIcon');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // hour chart
+  const hours = [80,26,28,16,5,12,67,275,305,278,241,259,231,196,121,135,214,180,234,193,163,173,136,128];
+  const hb = document.getElementById('hours');
+  hours.forEach((v,h)=>{
+    const c = document.createElement('div');
+    c.className = 'vcol' + (h===8 ? ' hi' : '');
+    c.innerHTML = '<div class="col" style="--v:' + (v/305*100).toFixed(1) + '"></div>';
+    c.title = h + 'h: ' + v;
+    hb.appendChild(c);
+  });
+
+  const fills = cards.map(()=>{
+    const b = document.createElement('div'); b.className = 'bar';
+    const i = document.createElement('i'); b.appendChild(i); barsBox.appendChild(b); return i;
+  });
+
+  let idx = 0, elapsed = 0, last = performance.now();
+  let userPaused = false, holdPaused = false, hidden = false;
+  const paused = () => userPaused || holdPaused || hidden;
+
+  function fmt(n, dec){
+    const s = Number(n).toFixed(dec||0).split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return s[1] ? s[0] + ',' + s[1] : s[0];
+  }
+  function countUp(card){
+    card.querySelectorAll('[data-n]').forEach(el=>{
+      const target = parseFloat(el.dataset.n), dec = +(el.dataset.dec||0), suf = el.dataset.suf || '';
+      if (reduce){ el.textContent = fmt(target, dec) + suf; return; }
+      const t0 = performance.now(), d = 1000;
+      (function step(now){
+        const p = Math.min(1, (now - t0)/d), e = 1 - Math.pow(1-p, 3);
+        el.textContent = fmt(target*e, dec) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  }
+  function show(n){
+    idx = Math.max(0, Math.min(cards.length-1, n));
+    cards.forEach((c,k)=>{ c.classList.toggle('active', k===idx); c.setAttribute('aria-hidden', k===idx ? 'false' : 'true'); });
+    fills.forEach((f,k)=>{ f.style.transform = 'scaleX(' + (k<idx ? 1 : 0) + ')'; });
+    const ui = cards[idx].dataset.ui;
+    chrome.classList.toggle('dark-ui', ui==='dark');
+    chrome.classList.toggle('light-ui', ui!=='dark');
+    countEl.textContent = String(idx+1).padStart(2,'0') + ' / ' + String(cards.length).padStart(2,'0');
+    elapsed = 0;
+    countUp(cards[idx]);
+  }
+  function tick(now){
+    const dt = now - last; last = now;
+    if (!paused()){
+      elapsed += dt;
+      const p = Math.min(1, elapsed/DUR);
+      fills[idx].style.transform = 'scaleX(' + p + ')';
+      if (p >= 1 && idx < cards.length-1) show(idx+1);
+    }
+    requestAnimationFrame(tick);
+  }
+  function setUserPaused(v){
+    userPaused = v;
+    pauseBtn.setAttribute('aria-pressed', v ? 'true' : 'false');
+    pauseLabel.textContent = v ? 'Seguir' : 'Pausa';
+    pauseIcon.innerHTML = v
+      ? '<path d="M2 1 L9 5 L2 9 Z" fill="currentColor"/>'
+      : '<rect x="1.5" y="1" width="2.4" height="8" fill="currentColor"/><rect x="6.1" y="1" width="2.4" height="8" fill="currentColor"/>';
+  }
+
+  // tap / hold
+  let holdTimer = null, held = false, downX = 0, down = false;
+  stage.addEventListener('pointerdown', e=>{
+    if (e.target.closest('button')) return;
+    down = true; held = false; downX = e.clientX;
+    holdTimer = setTimeout(()=>{ held = true; holdPaused = true; }, 220);
+  });
+  function release(e, navigate){
+    if (!down) return;
+    down = false; clearTimeout(holdTimer);
+    if (held){ held = false; holdPaused = false; return; }
+    if (!navigate) return;
+    const r = stage.getBoundingClientRect();
+    if (downX - r.left < r.width * 0.33) show(idx-1); else show(idx+1);
+  }
+  stage.addEventListener('pointerup', e=>release(e, true));
+  stage.addEventListener('pointercancel', e=>release(e, false));
+  stage.addEventListener('pointerleave', e=>release(e, false));
+  stage.addEventListener('contextmenu', e=>e.preventDefault());
+
+  pauseBtn.addEventListener('click', ()=>setUserPaused(!userPaused));
+  document.getElementById('replay').addEventListener('click', ()=>{ setUserPaused(false); show(0); });
+
+  document.addEventListener('keydown', e=>{
+    if (e.key === 'ArrowRight'){ e.preventDefault(); show(idx+1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); show(idx-1); }
+    else if (e.key === ' ' && !(e.target.closest && e.target.closest('button'))){ e.preventDefault(); setUserPaused(!userPaused); }
+  });
+  document.addEventListener('visibilitychange', ()=>{ hidden = document.hidden; });
+
+  show(0);
+  requestAnimationFrame(t=>{ last = t; requestAnimationFrame(tick); });
+})();
+</script>
+</body>
+</html>
