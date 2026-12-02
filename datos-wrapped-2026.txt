@@ -1,0 +1,173 @@
+CLAUDE WRAPPED 2026 · DATOS
+===========================
+
+Fuente: registros locales de Claude Code (~/.claude/projects/**/*.jsonl).
+Periodo: 5 de mayo – 2 de diciembre de 2026 (los registros anteriores al 5 de mayo ya no existen).
+Hora: local del Mac (CET/CEST).
+Generado: 2 de diciembre de 2026.
+
+
+1. TOTALES
+----------
+Mensajes míos ............................ 3.696
+Sesiones ................................. 221
+Días activos ............................. 181 (de 212 días de calendario)
+Días sin mensajes ........................ 31
+Media por día activo ..................... 20,4
+
+
+2. MENSAJES POR MES
+-------------------
+Mayo (desde el día 5) .................... 151
+Junio .................................... 486
+Julio .................................... 846   <- mes top
+Agosto ................................... 504
+Septiembre ............................... 536
+Octubre .................................. 558
+Noviembre ................................ 590
+Diciembre (2 días) ....................... 25
+
+Julio / mayo ............................. 5,6 veces
+
+
+3. PALABRA DEL AÑO (primera palabra de cada mensaje)
+----------------------------------------------------
+1. sí / si ............................... 294  (196 «si» + 98 «sí»; algunos son «si» condicional)
+2. quiero ................................ 147
+3. dame .................................. 143
+
+
+4. TOP 5 PROYECTOS (mensajes, carpetas agrupadas por cliente)
+-------------------------------------------------------------
+1. Content Factory ....................... 790  (12 carpetas contentfactory*)
+2. Machu Picchu .......................... 561  (machupichu, machupicchu-estudio-carga, apps-geolocalizacion)
+3. 498 Advance (interno) ................. 362  (498A-inversores, 498advance-nuevos-socios, new-company-post498, comercial-498a)
+4. Banco Sabadell ........................ 270  (7 carpetas, incluida LICITACION-BS)
+5. Radisson .............................. 202
+
+Fuera del ranking por no ser proyecto: carpetas scratch del escritorio (152) y home (107).
+
+
+5. DÍA MÁS INTENSO
+-----------------
+Jueves 15 de octubre de 2026 ............. 77 mensajes
+  RENTA-PR ............................... 37
+  Curso IA-GEO 65 conceptos .............. 18
+Segundo: 9 de noviembre .................. 64 mensajes
+
+
+6. MENSAJES POR HORA
+--------------------
+00h  80    06h  67    12h 231    18h 234
+01h  26    07h 275    13h 196    19h 193
+02h  28    08h 305    14h 121    20h 163
+03h  16    09h 278    15h 135    21h 173
+04h   5    10h 241    16h 214    22h 136
+05h  12    11h 259    17h 180    23h 128
+
+Hora punta ............................... 08h (305)
+Hora de comer ............................ 14h (121, la más baja entre las 7 y las 23)
+Desconexión .............................. de 01h a 06h solo 87 mensajes (2,4 %)
+Entre 00h y 06h .......................... 167 mensajes
+
+
+7. DÍAS DE LA SEMANA
+--------------------
+Lunes 620 · Martes 591 · Miércoles 515 · Jueves 612 · Viernes 346 · Sábado 472 · Domingo 540
+Fin de semana ............................ 1.012 mensajes (27,4 %)
+Sábados y domingos con actividad ......... 49
+
+
+8. MODO MAYÚSCULAS
+------------------
+Mensajes enteros en mayúsculas (8+ letras) ... 6
+Citas de trabajo:
+  «PONME EL GUION EN FORMATO PDF» (1 oct, ponencia UAB)
+  «ME PUEDES FACILITAR EL TEXTO DE PLAUD» (15 oct)
+  «DIME QEU TIENES AHORA EN TU DIRECTORIO» (25 jun, Sitges IA)
+
+
+9. TEMAS (mensajes que los mencionan, sin contar rutas ni URLs)
+---------------------------------------------------------------
+GEO / GEORadar ........................... 326
+Skills ................................... 207
+Vault / Obsidian ......................... 163
+GitHub / repo ............................ 162
+Email / WhatsApp ......................... 152
+PDF ...................................... 147
+Web ...................................... 142
+Humanizar ................................ 141
+Artículos ................................ 132
+Deck / presentación ...................... 107
+Informes ................................. 93
+LinkedIn ................................. 58
+Wikipedia / Wikidata ..................... 42
+YouTube .................................. 36
+
+
+10. LO QUE HIZO CLAUDE
+---------------------
+Llamadas a herramientas (total) .......... 34.212
+Comandos de terminal (Bash) .............. 16.874
+Ediciones de archivos (Edit) ............. 3.962
+Lecturas de archivos (Read) .............. 3.679
+Archivos nuevos (Write que crea) ......... 1.594  (+230 sobrescrituras, 17 errores)
+Búsquedas web (WebSearch) ................ 904
+Lecturas web (WebFetch) .................. 370
+Preguntas con botones .................... 688  (en 318 llamadas a AskUserQuestion)
+Subagentes lanzados (Agent) .............. 225
+Acciones en navegador .................... 2.836  (Chrome + navegador integrado)
+Workflows ................................ 78
+Artifacts publicados/actualizados ........ 93
+
+
+11. SKILLS MÁS USADAS
+--------------------
+humanize-text ............................ 66  (49 + 17 con nombre de plugin)
+mczoopa .................................. 46
+content-factory .......................... 19
+customer-docs ............................ 18
+grill-me ................................. 17
+georadar ................................. 12
+imagen ................................... 11
+
+
+12. MODELOS (respuestas generadas)
+---------------------------------
+Opus 5 ................................... 9.948
+Opus 4.8 ................................. 7.680
+Opus 5.5 ................................. 5.153
+Fable 5 .................................. 4.559
+Sonnet 5.5 ............................... 2.298
+Opus 4.7 ................................. 834
+Sonnet 5 ................................. 729
+Fable 5.1 ................................ 608
+
+
+13. TOKENS
+----------
+Tokens de salida (escritos por Claude) ... 51.283.625  (≈ 51,3 millones)
+Tokens leídos de caché ................... 11.932.570.834
+Tokens escritos en caché ................. 462.216.405
+Comparación: ≈ 100 Quijotes, suponiendo ~500.000 tokens por ejemplar
+(unas 381.000 palabras a ~1,3 tokens por palabra).
+
+
+14. TIPO DE USUARIO: EL DIRECTOR DE ORQUESTA
+-------------------------------------------
+Dice sí rápido ........................... 294 mensajes arrancan con «sí»
+Habla en imperativo ...................... quiero, dame, crea, haz; «por favor» o «gracias» solo en 58 (1,6 %)
+Pregunta mucho ........................... 848 mensajes con interrogación (23 %)
+No tiene horario ......................... 27 % en fin de semana; 167 mensajes entre las 0 y las 6
+
+
+MÉTODO Y EXCLUSIONES
+--------------------
+- Mensajes del usuario: líneas type "user" con texto, sin isMeta, que no empiezan por "<"
+  ni por "This session is being continued".
+- Excluidos: transcripciones de subagentes (carpetas /subagents/, archivos agent-*.jsonl y líneas
+  isSidechain; 1.285 líneas), 127 «[Request interrupted by user]», 5 encargos automáticos entre
+  sesiones («Background (from the session…»), 2 prompts de automatización y 245 mensajes duplicados
+  por sesiones reanudadas o bifurcadas (deduplicados por uuid).
+- Herramientas: tool_use de las líneas type "assistant", deduplicados por id.
+- Modelos y tokens: una vez por respuesta (message.id + requestId), con el máximo de output_tokens.
